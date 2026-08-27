@@ -1,0 +1,67 @@
+OpenROAD dual-architecture print DLL verification
+=================================================
+
+Windows print job name in both builds: OpenROAD 12 Reports
+
+32-bit binary: bin\x86\print32.dll
+Architecture: PE32 Intel 80386 (x86)
+Subsystem: Windows GUI
+SHA-256: 71973fcda76572a7ed3d210166c51af60199246dbb49f025a0f854ba8910fb34
+
+64-bit binary: bin\x64\print64.dll
+Architecture: PE32+ x86-64
+Subsystem: Windows GUI
+SHA-256: 9bc8c4b5390fd2102aac1c93060c1a926961833504a03efcae59c62932afa0ea
+
+Verified undecorated exports in both DLLs:
+
+  EndPrint
+  NormalFont
+  SmallFont
+  NormalBold
+  SmallBold
+  PrintXY
+  StartPrint
+  SetPrintDocumentName
+  SetPrintFont
+  BoldFont
+  SetPrintMargins
+  NewPage
+  NextPage
+  PrintLine
+  CancelPrint
+  SetPrintDialogMode
+  SetPrintCopies
+  SetPrintPageSetup
+  SetPrintOutput
+  GetPrintStatus
+  GetRowsPerPage
+  GetColumnsPerPage
+  SetAutoPageBreak
+  StartPdfPrint
+  SetPdfOutput
+  ClearPdfOutput
+  GetPdfMode
+  IsPdfPrinterAvailable
+
+Windows DLL dependencies in both builds:
+
+  comdlg32.dll
+  GDI32.dll
+  KERNEL32.dll
+  msvcrt.dll
+  USER32.dll
+  WINSPOOL.DRV
+
+These are standard Windows system libraries. No OpenROAD SDK library is
+required because this replacement does not execute Embedded SQL or exec 4GL.
+
+32-bit test: bin\x86\test_print32.exe
+SHA-256: 3b75d6e5e011bfc653f7fa883569910cff655fad9d599305ee2976df7a6db793
+
+64-bit test: bin\x64\test_print64.exe
+SHA-256: 3110e391f174904aba8f9d31ffbb5c0c897b8b8b2192cf3be027a8b535f48625
+
+The binary architectures, imports, exports, and embedded print job name were
+verified statically. The printer workflow and PDF file creation must be tested
+on Windows with Microsoft Print to PDF installed before use in HLMS.
